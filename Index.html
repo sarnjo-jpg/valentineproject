@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarn José's Private Letter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Old+Standard+TT:italic&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #d7ccc8; 
+            --envelope: #efe5d9; 
+            --wax: #962828; 
+            --text-red: #8b0000;
+            --ink: #4e342e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+            overflow: hidden;
+            font-family: 'Old Standard TT', serif;
+        }
+
+        .container {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            transition: transform 0.8s ease;
+        }
+
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--envelope);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 120px solid #e0d5c8;
+            transform-origin: top;
+            transition: transform 0.6s ease 0.4s;
+            z-index: 11;
+        }
+
+        .wax-seal {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: var(--wax);
+            border-radius: 50%;
+            top: 90px;
+            z-index: 12;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .wax-seal::before {
+            content: "❤";
+            color: #bd9e9e;
+            font-size: 24px;
+        }
+
+        /* Instruksi ketukan */
+        .instruction {
+            position: absolute;
+            bottom: -50px;
+            width: 100%;
+            text-align: center;
+            font-style: italic;
+            color: var(--ink);
+            font-size: 0.9rem;
+            transition: opacity 0.3s;
+        }
+
+        .letter {
+            position: absolute;
+            width: 90%;
+            left: 5%;
+            height: 90%;
+            background: #fff;
+            padding: 25px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            z-index: 5;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow-y: auto;
+            border: 1px solid #f0e6d6;
+            opacity: 0;
+        }
+
+        /* Tombol Close */
+        .close-btn {
+            display: block;
+            margin: 20px auto 0;
+            background: none;
+            border: 1px solid var(--text-red);
+            color: var(--text-red);
+            padding: 5px 15px;
+            cursor: pointer;
+            font-family: 'Old Standard TT', serif;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover {
+            background: var(--text-red);
+            color: white;
+        }
+
+        .letter-header {
+            font-family: 'Playfair Display', serif;
+            color: var(--ink);
+            font-size: 0.7rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .letter-title {
+            font-family: 'Italianno', cursive;
+            font-size: 2.5rem;
+            color: var(--text-red);
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .letter-content {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--text-red);
+            text-align: center;
+        }
+
+        .signature {
+            margin-top: 20px;
+            text-align: right;
+            font-family: 'Italianno', cursive;
+            font-size: 1.8rem;
+            color: var(--ink);
+        }
+
+        /* State Terbuka */
+        .container.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .container.open .letter {
+            transform: translateY(-160px) scale(1.1);
+            height: 450px;
+            z-index: 20;
+            opacity: 1;
+        }
+
+        .container.open .wax-seal {
+            opacity: 0;
+            transform: scale(0);
+            pointer-events: none;
+        }
+
+        /* Efek saat diketuk (Shake) */
+        .shake {
+            animation: shake 0.3s ease;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(5px); }
+            50% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+            100% { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <div class="flap"></div>
+        <div class="wax-seal" id="seal" onclick="handleTap()"></div>
+        <div class="envelope"></div>
+        
+        <div class="letter" id="letterBody">
+            <div class="letter-header">
+                <p>To: You, the warmest soul</p>
+                <p>Date: February 14th</p>
+            </div>
+            
+            <h1 class="letter-title">Happy Valentine</h1>
+            
+            <div class="letter-content">
+                "Happy Valentine's Day. On this meaningful occasion, I simply want to express my sincere appreciation for your presence and the quiet impact you have in my life.<br><br>
+                In a world that often feels hurried, you bring a sense of calm, depth, and grace that never goes unnoticed.<br><br>
+                May this day remind you of your worth, your strength, and the quiet beauty you carry. Wishing you a Valentine's Day filled with warmth, peace, and lasting happiness."
+            </div>
+            
+            <div class="signature">With love, Sarn José.</div>
+            
+            <button class="close-btn" onclick="closeEnvelope()">[ Close Letter ]</button>
+        </div>
+
+        <div class="instruction" id="helperText">Tap the seal 3 times to break it...</div>
+    </div>
+
+    <script>
+        let tapCount = 0;
+        const container = document.getElementById('mainContainer');
+        const helperText = document.getElementById('helperText');
+        const seal = document.getElementById('seal');
+
+        function handleTap() {
+            tapCount++;
+            
+            // Efek getar setiap diketuk
+            seal.classList.add('shake');
+            setTimeout(() => seal.classList.remove('shake'), 300);
+
+            if (tapCount === 1) {
+                helperText.innerText = "Two more times...";
+            } else if (tapCount === 2) {
+                helperText.innerText = "One more tap...";
+            } else if (tapCount === 3) {
+                openEnvelope();
+            }
+        }
+
+        function openEnvelope() {
+            container.classList.add('open');
+            helperText.style.opacity = "0";
+        }
+
+        function closeEnvelope() {
+            container.classList.remove('open');
+            tapCount = 0; // Reset ketukan
+            setTimeout(() => {
+                helperText.innerText = "Tap the seal 3 times to break it...";
+                helperText.style.opacity = "1";
+            }, 800);
+        }
+    </script>
+</body>
+</html>
